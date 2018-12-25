@@ -1,4 +1,4 @@
-## 1. Get /api/oms/v1/common/tickers    获取hcoin币币行情
+### 1. Get /api/oms/v1/common/tickers    获取hcoin币币行情
 
 示例	
 **Get** https://www.hcoin.com/api/oms/v1/common/tickers	
@@ -46,7 +46,7 @@
 	change: 涨跌幅
 ```
 
-## 2. Get /api/oms/v1/common/depth   获取hcoin币币市场深度
+### 2. Get /api/oms/v1/common/depth   获取hcoin币币市场深度
 
 示例
 **Get** https://www.hcoin.com/api/oms/v1/common/depth?symbol=btc_usdt
@@ -83,7 +83,7 @@
 ```
 	
 
-## 3. Get /api/oms/v1/ac/trades   获取hcoin币币交易信息
+### 3. Get /api/oms/v1/ac/trades   获取hcoin币币交易信息
 
 示例
 **Get** https://www.hcoin.com/api/oms/v1/ac/trades?symbol=btc_usdt&since=1378088
@@ -137,7 +137,7 @@
 ```
 	
 
-## 4.  Get /api/oms/v1/ac/kline   获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
+### 4.  Get /api/oms/v1/ac/kline   获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
 
 示例
 **Get**  https://www.hcoin.com/api/oms/v1/ac/kline?type=15min&symbol=btc_usdt&size=1000
@@ -184,7 +184,7 @@
 | size |int|否 |返回的条数(默认返回最近成交1000条)|
 
 
-## 5. Get /api/oms/v1/ac/exchangeInfo   获取交易币对信息
+### 5. Get /api/oms/v1/ac/exchangeInfo   获取交易币对信息
 
 示例        
 **Get**  https://www.hcoin.com/api/oms/v1/ac/exchangeInfo
@@ -231,7 +231,7 @@
 }
 ```
 
-## 6.  Get /api/oms/v1/common/count   获取hcoinToken流通量和销毁量  
+### 6.  Get /api/oms/v1/common/count   获取hcoinToken流通量和销毁量  
 示例
 **Get** https://www.hcoin.com/api/oms/v1/common/count
 

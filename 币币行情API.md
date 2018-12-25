@@ -1,133 +1,251 @@
-# 1.	 获取hcoin币币 行情
-**Get** /api/oms/v1/common/tickers  
-    URL https://www.hcoin.com/api/oms/v1/common/tickers  
-    示例  
-### 响应格式
-```javascript
-{
-	date: "1410431279",
-	ticker: [{
-		symbol: "eth_btc",
-		buy: "0.0705",
-		high: "0.0716",
-		last: "0.00705",
-		low: "0.006",
-		sell: "0.0707",
-		vol: "7044.129",
-		change: "3.5"
-	}, {
-		symbol: "hcoin_usdt",
-		buy: "0.002009",
-		high: "0.0002058",
-		last: "0.002009",
-		low: "0.0019",
-		sell: "0.002010",
-		vol: "73648438",
-		change: "3.5"
-	}]
-}
+## 1. Get /api/oms/v1/common/tickers    获取hcoin币币行情
+
+示例	
+**Get** https://www.hcoin.com/api/oms/v1/common/tickers	
+
+		
+```
+	{
+		"date":"1410431279",
+		ticker: [
+			{
+				symbol: "eth_btc",
+				buy: "0.0705",
+				high: "0.07164215",
+				last: "0.07059800",
+				low: "0.06913527",
+				sell: "0.0707",
+				vol: "7044.12905226",
+				change: "3.5"
+			},
+			{
+				symbol: "ada_usdt",
+				buy: "0.1319",
+				high: "0.13620000",
+				last: "0.13210000",
+				low: "0.11380000",
+				sell: "0.1324",
+				vol: "72907962.72000000",
+				change: "-13.5"
+			}
+		]
+	}
+```
+	
+#### 返回值说明	
+	
+```
+	date: 返回数据时服务器时间
+	symbol: 币对
+	buy: 买一价
+	high: 最高价
+	last: 最新成交价
+	low: 最低价
+	sell: 卖一价
+	vol: 成交量(最近的24小时)
+	change: 涨跌幅
 ```
 
-### 返回值说明  
+## 2. Get /api/oms/v1/common/depth   获取hcoin币币市场深度
 
-|Name|	Type|	Required|	Description|
-| :----- | :-----   | :-----    | :-----   |
-|date|	String|	YES|	server time when returning data|
-|symbol|	String|	YES|	trading pair|
-|buy|	String|	YES|	best bid price|
-|high|	String|	YES|	24 hour high|
-|last|	String|	YES|	last traded price|
-|low|	String|	YES|	24 hour low|
-|sell|	String|	YES|	best ask price|
-|vol|	String|	YES|	24 hour trading volume of the base currency |
-|symbol|	String|	是|	qute change|
-       
+示例
+**Get** https://www.hcoin.com/api/oms/v1/common/depth
+	
+	
+	
+```
+	{
+		"asks": [
+			[0.07110844,2.530496],
+			[0.07105606,1.08948],
+			[0.07103762,1.565339]
+		],
+		"bids": [
+			[0.07049902,1.276972],
+			[0.07049802,1.562819],
+			[0.07047939,0.42464]
+		]
+	}
+```
+
+#### 请求参数	
+	
+|参数名 |	参数类型|	必填|	描述|
+| :-----    | :-----   | :-----    | :-----   |
+|symbol|String|是|币对如eth_btc|
+|size|Integer|否(默认200)|value: 1-200|
 
 
- 
-# 2.	获取hcoin币币市场深度  
-**Get** /api/oms/v1/common/depth  
-    URL https://www.hcoin.com/api/oms/v1/common/depth  
-    示例  
-```javascript
-{
-	asks: [
-		[0.0711, 2.5],
-		[0.07105, 1.08],
-		[0.07103, 1.56]
-	],
-	bids: [
-		[0.07049, 1.276],
-		[0.0704, 1.5628],
-		[0.07047, 0.424]
+	
+#### 返回值说明	
+	
+```
+    asks :卖方深度
+    bids :买方深度
+```
+	
+
+## 3. Get /api/oms/v1/ac/trades   获取hcoin币币交易信息
+
+示例
+**Get** https://www.hcoin.com/api/oms/v1/ac/trades
+	
+	
+```
+	# Request
+	GET https://www.hcoin.com/api/oms/v1/ac/trades?symbol=btc_usdt&since=1378088
+	# Response
+	[
+		{
+			date: "1530346361",
+			date_ms: "1530346361913",
+			price: 0.1324,
+			amount: 5656,
+			tid: "1378097",
+			type: "buy"
+		},
+		{
+			date: "1530346390",
+			date_ms: "1530346390372",
+			price: 0.1324,
+			amount: 10817,
+			tid: "1378101",
+			type: "buy"
+		},
+		{
+			date: "1530346398",
+			date_ms: "1530346398661",
+			price: 0.1324,
+			amount: 1876,
+			tid: "1378104",
+			type: "buy"
+		}
 	]
-}
 ```
 
-### 请求参数  
+#### 请求参数
+	
+| 参数名 |	参数类型 |	必填 |	描述 |
+| :-----    | :-----   | :-----    | :-----   |
+| symbol | String |是 | 币对如ltc_btc |
+| since | Long |  否(默认返回最近成交60条) | tid:交易记录ID(返回数据不包括当前tid值,最多返回60条数据) |
+	
+#### 返回值说明	
+	
+```
+	date:交易时间
+	date_ms:交易时间(ms)
+	price: 交易价格
+	amount: 交易数量
+	tid: 交易生成ID
+	type: buy/sell
+```
+	
 
-  | Name  | Type  | Required  | Description  |
-  | :----- | :-----| :-----| :-----|
-  | symbol| String| 是| eth_btc|
-  | size| Integer| 否| 值: 1-200（默认200）|
+## 4.  Get /api/oms/v1/ac/kline   获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
 
-### 返回值说明 
- 
-|Name|	Type|	Required|	Description|
-| :----- | :-----   | :-----    | :-----   |
-|asks|	Array|	YES|	ask depth|
-|bids|	Array|	YES|	bid depth|
+示例
+**Get**  https://www.hcoin.com/api/oms/v1/ac/kline
+       	
+```
+   [
+       [
+           1532655360000,
+           2339.11,
+           2383.15,
+           2322,
+           2369.85,
+           83850.06
+       ], [
+          1532655300000,
+          2370.16,
+          2380,
+          2352,
+          2367.37,
+          17259.83
+          ] 
+   ]
+```
+	
+#### 返回值说明	
+	
+```
+	[
+      1532655300000, 时间戳 
+      2370.16, 开盘价
+      2380, 最高价
+      2352, 最低价
+      2367.37, 收盘价 
+      17259.83 交易量
+	]
+```
+	
+#### 请求参数	
+	
+|参数名|	参数类型|	必填|	描述|
+| :-----    | :-----   | :-----    | :-----   |
+| type |String|是|k线时间类型（1min,3min,5min,15min,30min,1hour,2hour,4hour,6hour,12hour,day,3day,week）|
+| symbol | String |是|币对符号如 btc_usdt |
+| size |int|否(默认返回最近成交1000条) |返回的条数|
 
+
+## 5. Get /api/oms/v1/ac/exchangeInfo   获取交易币对信息
+
+示例        
+**Get**  https://www.hcoin.com/api/oms/v1/ac/exchangeInfo
        
+```
+[
+    {
+        "symbol":"btc_usdt",
+        "status":"trading",
+        "baseAsset":"btc",
+        "baseAssetPrecision":8,
+        "quoteAsset":"usdt",
+        "quoteAssetPrecision":8
+    },
+    {
+        "symbol":"eth_usdt",
+        "status":"trading",
+        "baseAsset":"eth",
+        "baseAssetPrecision":8,
+        "quoteAsset":"usdt",
+        "quoteAssetPrecision":8
+    },
+    {
+        "symbol":"eos_usdt",
+        "status":"trading",
+        "baseAsset":"eos",
+        "baseAssetPrecision":8,
+        "quoteAsset":"usdt",
+        "quoteAssetPrecision":8
+    }
+    ]	
+```
+       
+#### 返回值说明	
+	
+```
+	{
+        "symbol":"eos_usdt",  币对代号
+        "status":"trading",  都是trading
+        "baseAsset":"eos",  基础币种
+        "baseAssetPrecision":8,  基础币种精度
+        "quoteAsset":"usdt",  计价货币
+        "quoteAssetPrecision":8  计价货币精度
+    }
+```
 
+## 6.  Get /api/oms/v1/common/count   获取hcoinToken流通量和销毁量  
+示例
+**Get** https://www.hcoin.com/api/oms/v1/common/count
 
-# 3.	  获取hcoin币币交易信息 
-**Get** /api/oms/v1/ac/trades   
-URL https://www.hcoin.com/api/oms/v1/ac/trades  
-示例  
-![](https://github.com/hcoinex/api_en/blob/master/5.png)
-
-请求参数
-
-|Name|	Type|	Required|	Description|
-| :----- | :-----   | :-----    | :-----   |
-|symbol|	String|	是|	ltc_btc|
-|since|	Long|	否|	tid:交易记录ID（返回数据不包括当前tid值，最多返回60条）|
- 
-返回值说明 
-![](https://github.com/hcoinex/api_en/blob/master/6.png)
- 
-# 4.	  获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
-**Get** /api/oms/v1/ac/kline   
-URL https://www.hcoin.com/api/oms/v1/ac/kline  
-示例  
-![](https://github.com/hcoinex/api_en/blob/master/7.png)
- 
-请求参数
-
-|Name|Type|Required|Description|
-| :----- | :-----   | :-----    | :-----   |
-|type|	String|	是|	k线类型（1min,3min,5min,15min,30min,1hour,2hour,4hour,6hour,12hour,day,3day,week）|
-|symbol|	String|	是|	btc_usdt|
-|size|	int|	否|	返回条数（默认1000条）|
-
-
-返回值说明 
-![](https://github.com/hcoinex/api_en/blob/master/8.png)
- 
-# 5.	 获取交易币对信息
-**Get** /api/oms/v1/ac/exchangeInfo  
-URL https://www.hcoin.com/api/oms/v1/ac/exchangeInfo  
-示例  
-![](https://github.com/hcoinex/api_en/blob/master/9.png)
- 
-返回值说明  
-![](https://github.com/hcoinex/api_en/blob/master/10.png)
- 
-# 6.	  获取交易所总交易量
-**Get** /api/oms/v1/common/count   
-URL https://www.hcoin.com/api/oms/v1/common/count  
-示例   
-![](https://github.com/hcoinex/api_en/blob/master/12.png)
- 
-
+		
+```
+	  {"circulation_num":9141279013,   流通数量
+	   "destroy_num":1568440,          昨日销毁数量
+	   "hold_num":4513,        		   持仓数量
+	   "total_num":166210984           销毁总数
+	   "total_supply":16000000000      发行量
+	  }	
+```

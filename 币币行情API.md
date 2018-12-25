@@ -49,9 +49,7 @@
 ## 2. Get /api/oms/v1/common/depth   获取hcoin币币市场深度
 
 示例
-**Get** https://www.hcoin.com/api/oms/v1/common/depth
-	
-	
+**Get** https://www.hcoin.com/api/oms/v1/common/depth?symbol=btc_usdt
 	
 ```
 	{
@@ -73,7 +71,7 @@
 |参数名 |	参数类型|	必填|	描述|
 | :-----    | :-----   | :-----    | :-----   |
 |symbol|String|是|币对如eth_btc|
-|size|Integer|否(默认200)|value: 1-200|
+|size|Integer|否|value: 1-200 (默认200)|
 
 
 	
@@ -88,13 +86,10 @@
 ## 3. Get /api/oms/v1/ac/trades   获取hcoin币币交易信息
 
 示例
-**Get** https://www.hcoin.com/api/oms/v1/ac/trades
+**Get** https://www.hcoin.com/api/oms/v1/ac/trades?symbol=btc_usdt&since=1378088
 	
 	
 ```
-	# Request
-	GET https://www.hcoin.com/api/oms/v1/ac/trades?symbol=btc_usdt&since=1378088
-	# Response
 	[
 		{
 			date: "1530346361",
@@ -128,7 +123,7 @@
 | 参数名 |	参数类型 |	必填 |	描述 |
 | :-----    | :-----   | :-----    | :-----   |
 | symbol | String |是 | 币对如ltc_btc |
-| since | Long |  否(默认返回最近成交60条) | tid:交易记录ID(返回数据不包括当前tid值,最多返回60条数据) |
+| since | Long |  否| tid:交易记录ID(返回数据不包括当前tid值,最多返回60条数据) |
 	
 #### 返回值说明	
 	
@@ -145,7 +140,7 @@
 ## 4.  Get /api/oms/v1/ac/kline   获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
 
 示例
-**Get**  https://www.hcoin.com/api/oms/v1/ac/kline
+**Get**  https://www.hcoin.com/api/oms/v1/ac/kline?type=15min&symbol=btc_usdt&size=1000
        	
 ```
    [
@@ -186,7 +181,7 @@
 | :-----    | :-----   | :-----    | :-----   |
 | type |String|是|k线时间类型（1min,3min,5min,15min,30min,1hour,2hour,4hour,6hour,12hour,day,3day,week）|
 | symbol | String |是|币对符号如 btc_usdt |
-| size |int|否(默认返回最近成交1000条) |返回的条数|
+| size |int|否 |返回的条数(默认返回最近成交1000条)|
 
 
 ## 5. Get /api/oms/v1/ac/exchangeInfo   获取交易币对信息
@@ -220,20 +215,20 @@
         "quoteAsset":"usdt",
         "quoteAssetPrecision":8
     }
-    ]	
+]	
 ```
        
 #### 返回值说明	
 	
 ```
-	{
-        "symbol":"eos_usdt",  币对代号
-        "status":"trading",  都是trading
-        "baseAsset":"eos",  基础币种
-        "baseAssetPrecision":8,  基础币种精度
-        "quoteAsset":"usdt",  计价货币
-        "quoteAssetPrecision":8  计价货币精度
-    }
+{
+        "symbol":"eos_usdt",      //币对代号
+        "status":"trading",      //都是trading
+        "baseAsset":"eos",       //基础币种
+        "baseAssetPrecision":8,  //基础币种精度
+        "quoteAsset":"usdt",     //计价货币
+        "quoteAssetPrecision":8  //计价货币精度
+}
 ```
 
 ## 6.  Get /api/oms/v1/common/count   获取hcoinToken流通量和销毁量  
@@ -242,10 +237,11 @@
 
 		
 ```
-	  {"circulation_num":9141279013,   流通数量
-	   "destroy_num":1568440,          昨日销毁数量
-	   "hold_num":4513,        		   持仓数量
-	   "total_num":166210984           销毁总数
-	   "total_supply":16000000000      发行量
-	  }	
+{
+    "circulation_num":9141279013,   //流通数量
+    "destroy_num":1568440,          //昨日销毁数量
+    "hold_num":4513,        	    //持仓数量
+    "total_num":166210984           //销毁总数
+    "total_supply":16000000000      //发行量
+}	
 ```

@@ -1,14 +1,14 @@
-Hcoin交易所开发者文档(English Docs)
+   Hcoin交易所开发者文档(English Docs)
 
 * <a href="#jieshao">介绍</a>
-* 开始使用
-* 现货(Spot)业务API参考
-* 币币行情API   
-   + 1.获取hcoin币币行情
-   + 2.获取hcoin币币市场深度
-   + 3.获取hcoin币币交易信息 
-   + 4.获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
-   + 5.获取hcoinToken流通量和销毁量
+* <a href="#start">开始使用</a>
+* <a href="#spot">现货(Spot)业务API参考</a>
+* <a href="#spotapi">币币行情API</a>   
+   + <a href="#api1">1.获取hcoin币币行情</a>   
+   + <a href="#api2">2.获取hcoin币币市场深度</a>   
+   + <a href="#api3">3.获取hcoin币币交易信息 </a>   
+   + <a href="#api4">4.获取hcoin的币对k线数据</a>   
+   + <a href="#api5">5.获取hcoinToken流通量和销毁量</a>   
 
 # <a name="jieshao">介绍</a>
 
@@ -16,22 +16,21 @@ Hcoin交易所开发者文档(English Docs)
 
 本文档提供了现货(Spot)业务的公开的行情数据接口。
 
-# 开始使用
+# <a name="start">开始使用</a>
 
 REST，即Representational State Transfer的缩写，是一种流行的互联网传输架构。它具有结构清晰、符合标准、易于理解、扩展方便的，正得到越来越多网站的采用。其优点如下：
-•在RESTful架构中，每一个URL代表一种资源；
-•客户端和服务器之间，传递这种资源的某种表现层；
-•客户端通过四个HTTP指令，对服务器端资源进行操作，实现“表现层状态转化”。
 
-建议开发者使用REST API进行币币交易或者资产提现等操作。
-
-
-# 币币行情API
-
-## 币币行情API
+   + 在RESTful架构中，每一个URL代表一种资源；
+   + 客户端和服务器之间，传递这种资源的某种表现层；
+   + 客户端通过四个HTTP指令，对服务器端资源进行操作，实现“表现层状态转化”。
 
 
-### 1. Get /api/oms/v1/common/tickers    获取hcoin币币行情
+# <a name="spot">币币行情API</a>
+
+## <a name="spotapi">币币行情API</a>
+
+
+### <a name="api1">1. Get /api/oms/v1/common/tickers</a>    获取hcoin币币行情
 
 示例	
 **Get** https://www.hcoin.com/api/oms/v1/common/tickers	
@@ -79,7 +78,7 @@ REST，即Representational State Transfer的缩写，是一种流行的互联网
 	change: 涨跌幅
 ```
 
-### 2. Get /api/oms/v1/common/depth   获取hcoin币币市场深度
+### <a name="api2">2. Get /api/oms/v1/common/depth</a>   获取hcoin币币市场深度
 
 示例
 **Get** https://www.hcoin.com/api/oms/v1/common/depth?symbol=btc_usdt
@@ -116,7 +115,7 @@ REST，即Representational State Transfer的缩写，是一种流行的互联网
 ```
 	
 
-### 3. Get /api/oms/v1/ac/trades   获取hcoin币币交易信息
+### <a name="api3">3. Get /api/oms/v1/ac/trades</a>   获取hcoin币币交易信息
 
 示例
 **Get** https://www.hcoin.com/api/oms/v1/ac/trades?symbol=btc_usdt&since=1378088
@@ -170,7 +169,7 @@ REST，即Representational State Transfer的缩写，是一种流行的互联网
 ```
 	
 
-### 4.  Get /api/oms/v1/ac/kline   获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
+### <a name="api4">4.  Get /api/oms/v1/ac/kline</a>   获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
 
 示例
 **Get**  https://www.hcoin.com/api/oms/v1/ac/kline?type=15min&symbol=btc_usdt&size=1000
@@ -218,7 +217,7 @@ REST，即Representational State Transfer的缩写，是一种流行的互联网
 | size |int|否 |返回的条数(默认返回最近成交1000条)|
 
 
-### 5. Get /api/oms/v1/ac/exchangeInfo   获取交易币对信息
+### <a name="api5">5. Get /api/oms/v1/ac/exchangeInfo</a>   获取交易币对信息
 
 示例        
 **Get**  https://www.hcoin.com/api/oms/v1/ac/exchangeInfo

@@ -8,7 +8,8 @@
    + <a href="#api2">2.获取hcoin币币市场深度</a>   
    + <a href="#api3">3.获取hcoin币币交易信息 </a>   
    + <a href="#api4">4.获取hcoin的币对k线数据</a>   
-   + <a href="#api5">5.获取hcoinToken流通量和销毁量</a>   
+   + <a href="#api5">5.获取交易币对信息</a>
+   + <a href="#api6">6.获取hcoinToken流通量和销毁量</a>   
 
 # <a name="jieshao">介绍</a>
 
@@ -264,7 +265,7 @@ REST，即Representational State Transfer的缩写，是一种流行的互联网
 }
 ```
 
-### 6.  Get /api/oms/v1/common/count   获取hcoinToken流通量和销毁量  
+### <a name="api6">6.  Get /api/oms/v1/common/count</a>   获取hcoinToken流通量和销毁量  
 示例
 **Get** https://www.hcoin.com/api/oms/v1/common/count
 

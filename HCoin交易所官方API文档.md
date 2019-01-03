@@ -1,6 +1,6 @@
 Hcoin交易所开发者文档(English Docs)
 
-* <a href="jieshao">介绍</a>
+* <a href="#jieshao">介绍</a>
 * 开始使用
 * 现货(Spot)业务API参考
 * 币币行情API   

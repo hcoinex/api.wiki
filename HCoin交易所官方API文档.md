@@ -1,16 +1,16 @@
 Hcoin交易所开发者文档(English Docs)
 
-* 介绍
+* <a href="jieshao">介绍</a>
 * 开始使用
 * 现货(Spot)业务API参考
-* 币币行情API
- 1.获取hcoin币币行情
- 2.获取hcoin币币市场深度
- 3.获取hcoin币币交易信息
- 4.获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
- 5.获取hcoinToken流通量和销毁量
+* 币币行情API   
+   + 1.获取hcoin币币行情
+   + 2.获取hcoin币币市场深度
+   + 3.获取hcoin币币交易信息 
+   + 4.获取hcoin的币对k线数据（以时间降序返回最新的K线数据）
+   + 5.获取hcoinToken流通量和销毁量
 
-# 介绍
+# <a name="jieshao">介绍</a>
 
 欢迎使用HCoin开发者文档。
 

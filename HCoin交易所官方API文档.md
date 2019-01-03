@@ -1,4 +1,4 @@
-   Hcoin交易所开发者文档(English Docs)
+   Hcoin交易所开发者文档([English Docs](https://github.com/hcoinex/api_en/wiki/Hcoin-official-API-document))
 
 * <a href="#jieshao">介绍</a>
 * <a href="#start">开始使用</a>

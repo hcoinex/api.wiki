@@ -10,7 +10,10 @@
    + <a href="#api4">4.获取hcoin的币对k线数据</a>   
    + <a href="#api5">5.获取交易币对信息</a>
    + <a href="#api6">6.获取hcoinToken流通量和销毁量</a>   
-
+* <a href="#futuresapi">合约行情API</a>  
+   + <a href="#futuresApi1">1.获取hcoin合约行情</a>  
+   + <a href="#futuresApi2">2.获取hcoin合约市场深度</a>  
+   + <a href="#futuresApi3">3.获取hcoin合约交易信息</a>  
 # <a name="jieshao">介绍</a>
 
 欢迎使用HCoin开发者文档。
@@ -279,3 +282,161 @@ REST，即Representational State Transfer的缩写，是一种流行的互联网
     "total_supply":16000000000      //发行量
 }	
 ```
+
+# <a name="futures">合约行情API</a>
+
+## <a name="futuresApi">合约行情API</a>
+
+### <a name="futuresApi1">1. Get /api/oms/v1/common/futures/tickers</a>    获取hcoin合约行情
+
+示例	
+**Get** https://www.hcoin.com/api/oms/v1/common/futures/tickers
+
+		
+```
+{
+  "date": "1586412095330",
+  "ticker": [
+    {
+      "symbol": "BTC_USDT",
+      "buy": "7319.5",
+      "high": "7390.5",
+      "last": "7320.5",
+      "low": "7240.5",
+      "sell": "7318",
+      "vol": "2220812",
+      "change": "0.60"
+    },
+    {
+      "symbol": "BTC_USD-R",
+      "buy": "7327",
+      "high": "7397.5",
+      "last": "7326.5",
+      "low": "7240",
+      "sell": "7325.5",
+      "vol": "19408676",
+      "change": "0.74"
+    }
+  ]
+}
+```
+#### 请求参数	
+	
+|参数名 |	参数类型|	必填|	描述|
+| :-----    | :-----   | :-----    | :-----   |
+|symbol|String|否|币对如btc_usdt，默认全部|
+
+
+#### 返回值说明	
+	
+```
+	date: 返回数据时服务器时间
+	symbol: 币对
+	buy: 买一价
+	high: 最高价
+	last: 最新成交价
+	low: 最低价
+	sell: 卖一价
+	vol: 成交量(最近的24小时)
+	change: 涨跌幅
+```
+### <a name="futuresApi2">2. Get /api/oms/v1/common/futures/depth</a>   获取hcoin合约市场深度
+
+示例
+**Get** https://www.hcoin.com/api/oms/v1/common/futures/depth?symbol=btc_usdt
+	
+```
+{
+  "asks": [
+    [
+      "7319.5",
+      "472"
+    ],
+    [
+      "7320",
+      "1496"
+    ],
+    [
+      "7320.5",
+      "1003"
+    ]
+  ],
+  "bids": [
+    [
+      "7318.5",
+      "945"
+    ],
+    [
+      "7318",
+      "1939"
+    ],
+    [
+      "7317.5",
+      "1305"
+    ]
+  ]
+}
+```
+
+#### 请求参数	
+	
+|参数名 |	参数类型|	必填|	描述|
+| :-----    | :-----   | :-----    | :-----   |
+|symbol|String|是|币对如eth_btc|
+|size|Integer|否|value: 1-200 (默认200)|
+
+
+	
+#### 返回值说明	
+	
+```
+    asks :卖方深度
+    bids :买方深度
+```
+### <a name="futuresApi3">3.  Get /api/oms/v1/futures/ac/klinee</a>   获取hcoin合约的币对k线数据（以时间降序返回最新的K线数据）
+
+示例
+**Get**  https://www.hcoin.com/api/oms/v1/futures/ac/kline?type=15min&symbol=btc_usdt&size=1000
+       	
+```
+[
+  [
+    1586325780000,
+    "7380.5",
+    "7381",
+    "7365.5",
+    "7375.5",
+    "2173"
+  ],
+  [
+    1586325840000,
+    "7375.5",
+    "7378",
+    "7368.5",
+    "7368.5",
+    "4523"
+  ]
+]
+```
+	
+#### 返回值说明	
+	
+```
+[
+      1532655300000, 时间戳 
+      2370.16, 开盘价
+      2380, 最高价
+      2352, 最低价
+      2367.37, 收盘价 
+      17259.83 交易量
+]
+```
+	
+#### 请求参数	
+	
+|参数名|	参数类型|	必填|	描述|
+| :-----    | :-----   | :-----    | :-----   |
+| type |String|是|k线时间类型（1min,3min,5min,15min,30min,1hour,2hour,4hour,6hour,12hour,day,week）|
+| symbol | String |是|币对符号如 btc_usdt |
+| size |int|否 |返回的条数(默认返回最近成交1000条)|
+
